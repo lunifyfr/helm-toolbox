@@ -1,19 +1,21 @@
 FROM debian:bookworm
 
+ARG HELM_VERSION=v3.20.2
+ARG KUBECTL_VERSION=v1.32.0
+
 RUN set -ex \
-    && apt update \
-    && apt install -y curl apt-transport-https gnupg2 net-tools ssh \
-    && curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | tee /usr/share/keyrings/helm.gpg > /dev/null \
-    && chmod 644 /usr/share/keyrings/helm.gpg \
-    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" | tee /etc/apt/sources.list.d/helm-stable-debian.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends curl ca-certificates net-tools ssh \
     && curl -1sLf 'https://artifacts-cli.infisical.com/setup.deb.sh' | bash \
-    && apt update \
-    && apt install -y helm sshpass infisical \
-    && curl -LO https://dl.k8s.io/release/v1.32.0/bin/linux/amd64/kubectl \
-    && install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl \
-    && rm -f kubectl \
-    && apt -y autoremove \
-    && apt clean \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends sshpass infisical \
+    && curl -fsSL "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
+        | tar -xz -C /tmp \
+    && install -o root -g root -m 0755 /tmp/linux-amd64/helm /usr/local/bin/helm \
+    && curl -fsSL -o /tmp/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl" \
+    && install -o root -g root -m 0755 /tmp/kubectl /usr/local/bin/kubectl \
+    && apt-get -y autoremove \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 CMD ["bash"]
