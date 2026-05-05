@@ -8,7 +8,7 @@ RUN set -ex \
     && apt-get install -y --no-install-recommends curl ca-certificates net-tools ssh \
     && curl -1sLf 'https://artifacts-cli.infisical.com/setup.deb.sh' | bash \
     && apt-get update \
-    && apt-get install -y --no-install-recommends sshpass infisical \
+    && apt-get install -y --no-install-recommends sshpass infisical jq \
     && curl -fsSL "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
         | tar -xz -C /tmp \
     && install -o root -g root -m 0755 /tmp/linux-amd64/helm /usr/local/bin/helm \
