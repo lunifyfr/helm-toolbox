@@ -39,7 +39,7 @@ Exemple en CI (GitLab, GitHub Actions, etc.), montage du kubeconfig :
 docker run --rm \
   -v "$HOME/.kube:/root/.kube" \
   -v "$PWD:/workdir" -w /workdir \
-  ghcr.io/<owner>/helm-toolbox:latest \
+  ghcr.io/lunifyfr/helm-toolbox:latest \
   helm upgrade --install myrelease ./chart
 ```
 
